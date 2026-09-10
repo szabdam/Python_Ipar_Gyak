@@ -4,6 +4,7 @@
 from numpy import random
 import json
 import time
+import socket
 
 ############################################################################### Class
 class CNC:
@@ -44,7 +45,10 @@ def printMoreToJSON(lst: list, rng: int, fileName: str) -> None:
                 
 ############################################################################### Main
 def main():
+    host = "127.0.0.1"
+    port = 5000
     JSONFile = "test.json"
+
     with open(JSONFile, "w") as f:
         f.write("[\n")
 
@@ -52,27 +56,22 @@ def main():
                getRandData(60, 100+1, "°C"), 
                getRandData(0, 10+1, "mm/s"),
                getRandData(1500, 4000))
-
     cnc2 = CNC("CNC_02", 
                getRandData(60, 100+1, "°C"), 
                getRandData(0, 10+1, "mm/s"),
                getRandData(1500, 4000))
-
     cnc3 = CNC("CNC_03", 
                getRandData(60, 100+1, "°C"), 
                getRandData(0, 10+1, "mm/s"),
                getRandData(1500, 4000))
-
     cnc4 = CNC("CNC_04", 
                getRandData(60, 100+1, "°C"), 
                getRandData(0, 10+1, "mm/s"),
                getRandData(1500, 4000))
-
     cnc5 = CNC("CNC_05", 
                getRandData(60, 100+1, "°C"), 
                getRandData(0, 10+1, "mm/s"),
                getRandData(1500, 4000))
-    
     machines_lst = [cnc1, cnc2, cnc3, cnc4, cnc5]
 
     for i in range(5):
@@ -88,6 +87,16 @@ def main():
         f.writelines(Lines)
         f.write("\n]")
         f.close()
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.connect((host, port))
+
+    while True:
+        with open(JSONFile, "r") as f:
+            lines_lst = f.readlines()
+            for data in lines_lst:
+                sock.send(str(data).ecode())
+    
 
 
 if __name__ == '__main__':
