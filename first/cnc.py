@@ -15,8 +15,8 @@ class CNC:
         self.rpm = rpm
 
     def getNewData(self):
-        self.temperature = getRandData(60, 100+1, "°C")
-        self.vibration = getRandData(0, 10+1, "mm/s")
+        self.temperature = getRandData(60, 100, "°C")
+        self.vibration = getRandData(0, 10, "mm/s")
         self.rpm = getRandData(1500, 4000)
 
     def __str__(self):
