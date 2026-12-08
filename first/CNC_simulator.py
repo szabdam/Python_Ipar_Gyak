@@ -1,5 +1,5 @@
 #Projekt start: 2026.09.10.
-#Ezen dolgozott órák: 5
+#Ezen dolgozott órák: 6
 
 from numpy import random
 import json
@@ -37,7 +37,7 @@ def printMoreToJSON(lst: list, rng: int, fileName: str) -> None:
                 "rpm": cnc.rpm}
         try:
             with open(fileName, "a", encoding="utf-8") as myFile:
-                jsonData = json.dumps(cncJSON, indent=2, ensure_ascii=False)
+                jsonData = json.dumps(cncJSON, ensure_ascii=False)
                 myFile.write(jsonData + ",\n")
         except FileNotFoundError:
             print("#\n#\n#\n#\n#\nNem találom a filet\n#\n#\n#\n#\n#")
@@ -91,11 +91,11 @@ def main():
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     sock.connect((host, port))
 
-    while True:
-        with open(JSONFile, "r") as f:
-            lines_lst = f.readlines()
-            for data in lines_lst:
-                sock.send(str(data).ecode())
+    with open(JSONFile, "r") as f:
+        lines_lst = f.readlines()
+        for data in lines_lst:
+            sock.send(str(data).encode())
+
     
 
 
